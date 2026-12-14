@@ -20,11 +20,18 @@ This Blender addon simplifies selecting alternating face loops by intelligently 
 
 ## Installation
 
-1. Download the addon files.
-2. Open Blender and go to  **Edit → Preferences → Add-ons** .
-3. Click  **Install** , select the downloaded `.py` file, and enable the addon.
+Requires Blender 4.2 or newer. Install a built extension ZIP as-is; do not
+extract it or install `__init__.py` by itself. In Blender, open **Edit →
+Preferences → Get Extensions**, open the top-right menu, then choose
+**Install from Disk** and select the ZIP.
 
----
+To build the ZIP from this repository, run this in the repository root:
+
+```sh
+mkdir -p dist
+blender --command extension build --source-dir . --output-dir dist
+blender --command extension validate dist/alternate_face_loops_selector-1.0.0.zip
+```
 
 ## Usage
 
@@ -47,7 +54,7 @@ This Blender addon simplifies selecting alternating face loops by intelligently 
 
 ## Compatibility
 
-Tested with Blender 4.4.x. Compatible with most quad-based meshes.
+Packaged for Blender 4.2+. The extension package was tested in Blender 4.3.2. Regular quad strips are the best starting point; the selector may miss loops or return an irregular selection on ambiguous inputs.
 
 ---
 
